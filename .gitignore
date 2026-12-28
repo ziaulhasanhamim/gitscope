@@ -1,0 +1,13 @@
+# Binaries
+gitscope
+/bin/
+/dist/
+
+# Test & coverage output
+*.out
+coverage.txt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
