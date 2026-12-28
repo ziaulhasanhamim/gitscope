@@ -998,8 +998,12 @@ func RenderSummary(r analytics.Report, snap *git.Snapshot, theme Theme, width in
 	fmt.Fprintf(&out, "  Commits:       %-8s   Contributors: %d\n", analytics.FormatInt(r.TotalCommits), r.Contributors)
 	fmt.Fprintf(&out, "  Tracked Files: %-8s   Branches/Tags: %d local, %d remote, %d tags\n",
 		analytics.FormatInt(r.TrackedFiles), r.Branches, r.Remotes, r.Tags)
-	fmt.Fprintf(&out, "  Churn (30d):   +%s / -%s (%d commits)   Streak: %dd\n",
-		analytics.FormatInt(r.Churn30dAdd), analytics.FormatInt(r.Churn30dDel), r.Commits30d, r.ActiveStreak)
+	commits30Word := "commits"
+	if r.Commits30d == 1 {
+		commits30Word = "commit"
+	}
+	fmt.Fprintf(&out, "  Churn (30d):   +%s / -%s (%d %s)   Streak: %dd\n",
+		analytics.FormatInt(r.Churn30dAdd), analytics.FormatInt(r.Churn30dDel), r.Commits30d, commits30Word, r.ActiveStreak)
 	if r.Empty {
 		fmt.Fprintf(&out, "  Working Tree:  empty repository (0 commits)\n")
 		return out.String()
